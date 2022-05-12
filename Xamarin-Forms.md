@@ -1,5 +1,4 @@
-# Xamarin
-- Remove Entry UnderLine
+# Remove Entry UnderLine
     *On Share Project
   ```
     public class EntryCustom : Entry
@@ -46,7 +45,7 @@
     }
     ```
 
-- Embeded Font Icon
+# Embeded Font Icon
     * Download Icon https://fontawesome.com/download
         extract to ShareApp on Fonts folder
     
