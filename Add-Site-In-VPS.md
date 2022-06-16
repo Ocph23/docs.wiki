@@ -12,10 +12,6 @@
 ``
 nano /etc/apache2/sites-available/aps.conf
 
-//Enable
-sudo systemctl enable kestrel-aps.service
-sudo journalctl -fu kestrel-aps.service
-
 <VirtualHost *:*>
     RequestHeader set "X-Forwarded-Proto" expr=%{REQUEST_SCHEME}
 </VirtualHost>
@@ -39,4 +35,8 @@ sudo journalctl -fu kestrel-aps.service
     SSLCertificateKeyFile /etc/ssl/private/aps.key
 </VirtualHost>
 ``
+
+//Enable
+sudo systemctl enable kestrel-aps.service
+sudo journalctl -fu kestrel-aps.service
 
