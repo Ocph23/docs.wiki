@@ -46,5 +46,9 @@ sudo journalctl -fu kestrel-aps.service
 Get ssh key private from /.ssh
 
 
+- SSL
+* use Let's Encript (Cerboot)
+
+
 
 
