@@ -47,7 +47,7 @@ Get ssh key private from /.ssh
 
 
 - SSL
-* use Let's Encript (Cerboot)
+* use Let's Encript (Certbot)
 
 
 
