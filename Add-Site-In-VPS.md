@@ -9,24 +9,34 @@
   * exp : 000.000.00.000 domain1.domain.com
 
 - Add Site Virtual
+``
+nano /etc/apache2/sites-available/aps.conf
 
-`<VirtualHost *:*>
+//Enable
+sudo systemctl enable kestrel-aps.service
+sudo journalctl -fu kestrel-aps.service
+
+<VirtualHost *:*>
     RequestHeader set "X-Forwarded-Proto" expr=%{REQUEST_SCHEME}
 </VirtualHost>
 
 <VirtualHost *:80>
-            ProxyPreserveHost On
-            ProxyPass / http://localhost:5010/
-            ProxyPassReverse / http://localhost:5010/
-            ServerAlias www.mphafish.ocphapp.tech
-            ServerName mphafish.ocphapp.tech
-            ErrorLog ${APACHE_LOG_DIR}mphafish-error.log
-            CustomLog ${APACHE_LOG_DIR}mphafish-access.log common
-        RewriteEngine on
-        RewriteCond %{SERVER_NAME} =mphafish.ocphapp.tech [OR]
-        RewriteCond %{SERVER_NAME} =www.mphafish.ocphapp.tech
-        RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^/?(.*) https://%{SERVER_NAME}/$1 [R,L]
 </VirtualHost>
-`
 
+<VirtualHost *:443>
+    ProxyPreserveHost On
+    ProxyPass / http://localhost:5000/
+    ProxyPassReverse / http://localhost:5000/
+    ErrorLog /var/log/apache2/hellomvc-error.log
+    CustomLog /var/log/apache2/hellomvc-access.log common
+    SSLEngine on
+    SSLProtocol all -SSLv2
+    SSLCipherSuite ALL:!ADH:!EXPORT:!SSLv2:!RC4+RSA:+HIGH:+MEDIUM:!LOW:!RC4
+    SSLCertificateFile /etc/ssl/private/aps.crt
+    SSLCertificateKeyFile /etc/ssl/private/aps.key
+</VirtualHost>
+``
 
