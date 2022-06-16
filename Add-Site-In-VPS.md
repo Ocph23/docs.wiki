@@ -13,7 +13,7 @@
 ***
 
 nano /etc/apache2/sites-available/aps.conf
-
+/etc/apache2/sites-available
 <VirtualHost *:*>
     RequestHeader set "X-Forwarded-Proto" expr=%{REQUEST_SCHEME}
 </VirtualHost>
@@ -41,4 +41,10 @@ nano /etc/apache2/sites-available/aps.conf
 //Enable
 sudo systemctl enable kestrel-aps.service
 sudo journalctl -fu kestrel-aps.service
+
+- github action
+Get ssh key private from /.ssh
+
+
+
 
