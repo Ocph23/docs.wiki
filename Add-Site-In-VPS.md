@@ -21,22 +21,17 @@ nano /etc/apache2/sites-available/aps.conf
 </VirtualHost>
 
 <VirtualHost *:80>
-    RewriteEngine On
-    RewriteCond %{HTTPS} !=on
-    RewriteRule ^/?(.*) https://%{SERVER_NAME}/$1 [R,L]
-</VirtualHost>
-
-<VirtualHost *:443>
     ProxyPreserveHost On
-    ProxyPass / http://localhost:5000/
-    ProxyPassReverse / http://localhost:5000/
-    ErrorLog /var/log/apache2/hellomvc-error.log
-    CustomLog /var/log/apache2/hellomvc-access.log common
-    SSLEngine on
-    SSLProtocol all -SSLv2
-    SSLCipherSuite ALL:!ADH:!EXPORT:!SSLv2:!RC4+RSA:+HIGH:+MEDIUM:!LOW:!RC4
-    SSLCertificateFile /etc/ssl/private/aps.crt
-    SSLCertificateKeyFile /etc/ssl/private/aps.key
+    ProxyPass / http://localhost:5020/
+    ProxyPassReverse / http://localhost:5020/
+    ServerAlias www.rekammedik.ocphapp.tech
+    ServerName rekammedik.ocphapp.tech
+    ErrorLog ${APACHE_LOG_DIR}rekammedik-error.log
+    CustomLog ${APACHE_LOG_DIR}rekammedik-access.log common
+RewriteEngine on
+RewriteCond %{SERVER_NAME} =rekammedik.ocphapp.tech [OR]
+RewriteCond %{SERVER_NAME} =www.rekammedik.ocphapp.tech
+RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
 </VirtualHost>
 ``
 
