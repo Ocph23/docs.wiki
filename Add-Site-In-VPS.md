@@ -33,7 +33,7 @@ RewriteCond %{SERVER_NAME} =rekammedik.ocphapp.tech [OR]
 RewriteCond %{SERVER_NAME} =www.rekammedik.ocphapp.tech
 RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
 </VirtualHost>
-``
+```
 
 Enable Site
 a2ensite aps.conf
@@ -41,7 +41,7 @@ a2ensite aps.conf
 Add kestrel service
 nano /etc/systemd/system/kestrel-aps.service
 
-
+```
 [Unit]
 Description=Aplikasi Absen Koordinat
 
