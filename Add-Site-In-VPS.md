@@ -9,11 +9,13 @@
   * exp : 000.000.00.000 domain1.domain.com
 
 - Add Site Virtual
-``
+
 ***
 
 nano /etc/apache2/sites-available/aps.conf
 /etc/apache2/sites-available
+
+```
 <VirtualHost *:*>
     RequestHeader set "X-Forwarded-Proto" expr=%{REQUEST_SCHEME}
 </VirtualHost>
