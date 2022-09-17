@@ -13,7 +13,7 @@
 ***
 
 nano /etc/apache2/sites-available/aps.conf
-/etc/apache2/sites-available
+-/etc/apache2/sites-available
 
 ```
 <VirtualHost *:*>
